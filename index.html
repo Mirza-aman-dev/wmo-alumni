@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department of Arabic Alumni Association • قفا نبك - ٢ | 09 January 2027</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, Aref Ruqaa, Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ruqaa: 'Aref Ruqaa', 'Amiri', serif;
+      --font-arabic: 'Amiri', 'Times New Roman', serif;
+
+      --ivory: #FAF6EE;
+      --obsidian: #171614;
+      --emerald: #143A32;
+      --emerald-deep: #0C2620;
+      --gold: #9E783B;
+      --sage: #DCE7E0;
+      --forest: #12352D;
+      --brass: #9A7234;
+      --sandstone: #F2E7D8;
+      --espresso: #1D1916;
+      --terracotta: #8E4B32;
+      --clay: #E4DCD0;
+      --charcoal: #26231F;
+      --bronze-rule: #C6B8A3;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--ivory);
+      color: var(--obsidian);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-sans-ui { font-family: var(--font-sans); }
+    .font-ruqaa { font-family: var(--font-ruqaa); }
+    .font-arabic { font-family: var(--font-arabic); }
+
+    /* Subtle Film-Grain Paper Texture Overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.028;
+      mix-blend-mode: multiply;
+    }
+
+    /* Fixed 2px Hairline Reading Progress Bar */
+    #readingProgressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background-color: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 90;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Editorial Welcome Splash Screen */
+    body.splash-open {
+      overflow: hidden;
+    }
+
+    #openingCurtain {
+      position: fixed;
+      inset: 0;
+      background-color: var(--ivory);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      overflow-y: auto;
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    #openingCurtain.curtain-hidden {
+      opacity: 0;
+      transform: translateY(-3%);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Sticky Top Navigation Frosted Surface */
+    .top-nav-surface {
+      background-color: rgba(250, 246, 238, 0.94);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 12px rgba(23, 22, 20, 0.05);
+    }
+
+    /* Animated Equalizer Bars for Sound Toggle */
+    .eq-bar {
+      width: 2px;
+      background-color: var(--emerald);
+      transform-origin: bottom;
+      transition: height 0.25s ease, opacity 0.25s ease;
+    }
+
+    .sound-active .eq-bar-1 { animation: eqPulse 0.9s ease-in-out infinite alternate; }
+    .sound-active .eq-bar-2 { animation: eqPulse 0.65s ease-in-out 0.15s infinite alternate; }
+    .sound-active .eq-bar-3 { animation: eqPulse 1.05s ease-in-out 0.3s infinite alternate; }
+    .sound-active .eq-bar-4 { animation: eqPulse 0.75s ease-in-out 0.1s infinite alternate; }
+
+    @keyframes eqPulse {
+      0% { height: 4px; opacity: 0.5; }
+      100% { height: 15px; opacity: 1; }
+    }
+
+    /* Subtle Pulse Inviting User to Enable Sound */
+    .sound-invite-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--gold);
+      border-radius: 9999px;
+      animation: invitePulse 2.2s ease-in-out infinite;
+    }
+
+    .sound-active .sound-invite-dot {
+      animation: none;
+      background-color: var(--emerald);
+    }
+
+    @keyframes invitePulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Masked Editorial Text Reveal (Extra vertical headroom for Arabic dots/descenders) */
+    .mask-wrap {
+      overflow: hidden;
+      display: block;
+      padding-top: 0.12em;
+      margin-top: -0.12em;
+      padding-bottom: 0.38em;
+      margin-bottom: -0.38em;
+    }
+
+    .mask-line {
+      display: block;
+      transform: translateY(110%);
+      opacity: 0;
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    .is-revealed .mask-line,
+    .mask-line.is-revealed {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Animated Horizontal Hairline Rule */
+    .hairline-draw {
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .hairline-draw.origin-left {
+      transform-origin: left center;
+    }
+
+    .hairline-draw.is-revealed {
+      transform: scaleX(1);
+    }
+
+    /* Subtle Fade Up for Non-Masked Elements */
+    .fade-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .fade-reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Architectural Ink-Sweep Button */
+    .btn-sweep {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .btn-sweep::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--sweep-color, #0C2620);
+      transform: translateY(101%);
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: -1;
+    }
+
+    .btn-sweep:hover::before,
+    .btn-sweep:focus-visible::before {
+      transform: translateY(0);
+    }
+
+    /* Architectural Bottom-Border Input */
+    .arch-input {
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid #B9A791;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .arch-input:focus {
+      border-bottom-color: var(--emerald);
+    }
+
+    .arch-input::placeholder {
+      color: #8B7D6E;
+      opacity: 0.85;
+    }
+
+    /* 3D WebGL Canvas Containers */
+    .webgl-stage {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+    }
+
+    /* Smooth View Swap */
+    .view-swap {
+      animation: viewSwap 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes viewSwap {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Digit Flip Subtle Transition */
+    .cd-digit {
+      display: inline-block;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+    }
+
+    .cd-digit.tick {
+      transform: translateY(-4px);
+      opacity: 0.65;
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #openingCurtain { transition: none; }
+      .mask-line, .hairline-draw, .fade-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .eq-bar, .sound-invite-dot { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="splash-open selection:bg-[#143A32] selection:text-[#FAF6EE]">
+
+  <!-- SVG Film-Grain Paper Texture Overlay -->
+  <svg class="paper-grain" aria-hidden="true">
+    <filter id="editorialGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#editorialGrain)" />
+  </svg>
+
+  <!-- Fixed 2px Antique-Gold Reading Progress Bar -->
+  <div id="readingProgressBar" aria-hidden="true"></div>
+
+  <!-- Editorial Welcome Splash Screen (Unlocks & Enables Theme Audio on Entry) -->
+  <div
+    id="openingCurtain"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="splashTitle"
+  >
+    <!-- Faint Background Watermark -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+    >
+      <span dir="rtl" lang="ar" class="font-ruqaa text-[15rem] sm:text-[22rem] leading-none text-[#9E783B] opacity-[0.045] whitespace-nowrap">
+        قفا نبك
+      </span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-2xl mx-auto text-center px-4 py-8">
+      <!-- Organization Titles -->
+      <div class="space-y-3">
+        <div>
+          <p class="font-sans-ui text-sm sm:text-base uppercase tracking-[0.22em] font-semibold text-[#0C2620]">
+            Department of Arabic Alumni Association
+          </p>
+          <p dir="rtl" lang="ar" class="font-arabic text-lg sm:text-xl font-bold text-[#143A32] mt-1">
+            رابطة خريجي قسم اللغة العربية
+          </p>
+        </div>
+
+        <div class="pt-1">
+          <p class="font-sans-ui text-[11px] sm:text-xs uppercase tracking-[0.22em] font-medium text-[#171614]">
+            WMO Arts and Science College Muttil
+          </p>
+          <p dir="rtl" lang="ar" class="font-arabic text-base sm:text-lg text-[#524D45] mt-1">
+            كلية "دبليو. ام. او" للفنون والعلوم, موتل
+          </p>
+        </div>
+      </div>
+
+      <div class="w-20 h-px bg-[#9E783B] mx-auto my-6"></div>
+
+      <!-- Event Calligraphic Title -->
+      <h1
+        id="splashTitle"
+        dir="rtl"
+        lang="ar"
+        class="font-ruqaa font-bold text-6xl sm:text-7xl text-[#9E783B] leading-[1.55] pb-2"
+      >
+        قفا نبك - ٢
+      </h1>
+
+      <p class="font-display text-2xl sm:text-3xl text-[#171614] tracking-wide mt-4">
+        Alumni Gathering
+      </p>
+      <p dir="rtl" lang="ar" class="font-arabic text-xl text-[#524D45] mt-1">
+        لقاء الخريجين
+      </p>
+
+      <div class="w-28 h-px bg-[#D9CEBC] mx-auto my-6"></div>
+
+      <p class="font-sans-ui text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#524D45]">
+        09 January 2027 &bull; 10:00 AM IST
+      </p>
+
+      <!-- Welcome Button: Navigates to Main Page & Enables Audio -->
+      <div class="mt-8 flex flex-col items-center">
+        <button
+          id="splashWelcomeBtn"
+          type="button"
+          data-magnetic
+          style="--sweep-color: #0C2620;"
+          class="btn-sweep inline-flex items-center justify-center min-w-[220px] bg-[#143A32] text-[#FAF6EE] px-11 py-4 text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#143A32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
+        >
+          <span class="font-sans-ui text-xs sm:text-[13px] uppercase tracking-[0.28em] font-medium">
+            Welcome
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Architectural Top Navigation Bar -->
+  <nav
+    aria-label="Primary Navigation"
+    class="top-nav-surface sticky top-0 z-50 w-full bg-[#FAF6EE]/95 backdrop-blur-md border-b border-[#E3DACB] px-5 sm:px-10 md:px-14 py-3.5 transition-colors duration-300"
+  >
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <!-- Left: Event Monogram -->
+      <a
+        href="#hero"
+        class="group inline-flex items-baseline gap-2.5 text-[#171614] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#143A32]"
+        data-sound-hover
+      >
+        <span class="font-sans-ui text-xs sm:text-[13px] font-semibold uppercase tracking-[0.26em] text-[#143A32] group-hover:text-[#9E783B] transition-colors">
+          WMO
+        </span>
+      </a>
+
+      <!-- Right: Studio Sound Toggle Control (ON by Default) -->
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-pressed="true"
+        aria-label="Toggle Theme Music"
+        class="sound-active inline-flex items-center gap-3.5 py-1.5 px-2 text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#143A32]"
+      >
+        <span class="sound-invite-dot" aria-hidden="true"></span>
+
+        <!-- Animated Vertical Equalizer Bars -->
+        <span class="flex items-end gap-[3px] h-4 w-4" aria-hidden="true">
+          <span class="eq-bar eq-bar-1 h-[5px]"></span>
+          <span class="eq-bar eq-bar-2 h-[9px]"></span>
+          <span class="eq-bar eq-bar-3 h-[6px]"></span>
+          <span class="eq-bar eq-bar-4 h-[11px]"></span>
+        </span>
+
+        <span id="soundLabelEn" class="font-sans-ui text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium text-[#171614]">
+          Sound On
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- SECTION 1 — HERO (Warm Archival Ivory / Travertine: #FAF6EE)            -->
+  <!-- ======================================================================= -->
+  <header
+    id="hero"
+    data-section-chime="0"
+    class="relative w-full bg-[#FAF6EE] text-[#171614] overflow-hidden px-6 sm:px-10 md:px-16 pt-12 sm:pt-16 md:pt-20 pb-20 sm:pb-24 md:pb-28"
+  >
+    <!-- Oversized Ultra-Faint Parallax Arabic Calligraphy Watermark -->
+    <div
+      aria-hidden="true"
+      data-parallax="0.14"
+      class="pointer-events-none select-none absolute -top-8 right-[-4%] font-ruqaa text-[16rem] sm:text-[24rem] md:text-[32rem] leading-none text-[#9E783B] opacity-[0.045] whitespace-nowrap"
+    >
+      قفا نبك
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <!-- Architectural Split Grid: Editorial Typography + 3D Diamond Sculpture -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left Column: Bilingual Invitation Masthead -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Organization Masthead -->
+          <div class="mask-wrap" data-reveal>
+            <p class="mask-line font-sans-ui text-sm sm:text-base uppercase tracking-[0.22em] font-semibold text-[#0C2620]">
+              Department of Arabic Alumni Association
+            </p>
+          </div>
+          <div class="mask-wrap mt-1" data-reveal data-delay="60">
+            <p dir="rtl" lang="ar" class="mask-line font-arabic text-lg sm:text-xl font-bold text-[#143A32] lg:text-left">
+              رابطة خريجي قسم اللغة العربية
+            </p>
+          </div>
+
+          <div class="mask-wrap mt-4" data-reveal data-delay="100">
+            <p class="mask-line font-sans-ui text-xs sm:text-[13px] uppercase tracking-[0.2em] font-medium text-[#171614]">
+              WMO Arts and Science College Muttil
+            </p>
+          </div>
+          <div class="mask-wrap mt-1" data-reveal data-delay="140">
+            <p dir="rtl" lang="ar" class="mask-line font-arabic text-lg sm:text-xl text-[#524D45] lg:text-left">
+              كلية "دبليو. ام. او" للفنون والعلوم, موتل
+            </p>
+          </div>
+
+          <!-- Animated Hairline Rule -->
+          <div
+            data-reveal
+            class="hairline-draw lg:origin-left w-28 sm:w-40 h-px bg-[#9E783B] mx-auto lg:mx-0 my-7 sm:my-8"
+          ></div>
+
+          <!-- Gathering Edition Subtitle -->
+          <div class="mask-wrap" data-reveal data-delay="160">
+            <h2 class="mask-line font-display text-2xl sm:text-3xl md:text-4xl font-normal tracking-wide text-[#171614]">
+              Alumni Gathering
+            </h2>
+          </div>
+          <div class="mask-wrap mt-1" data-reveal data-delay="200">
+            <p dir="rtl" lang="ar" class="mask-line font-arabic text-xl sm:text-2xl text-[#524D45] lg:text-left">
+              لقاء الخريجين
+            </p>
+          </div>
+
+          <!-- Centerpiece Calligraphic Arabic Event Name -->
+          <div class="my-6 sm:my-8 mask-wrap" data-reveal data-delay="240">
+            <h1
+              dir="rtl"
+              lang="ar"
+              class="mask-line font-ruqaa font-bold text-[#9E783B] text-6xl sm:text-7xl md:text-[5.5rem] lg:text-[6.25rem] leading-[1.55] pb-3 lg:text-left"
+            >
+              قفا نبك - ٢
+            </h1>
+          </div>
+
+          <!-- Full Hairline Divider -->
+          <div
+            data-reveal
+            class="hairline-draw lg:origin-left w-full max-w-lg h-px bg-[#D9CEBC] mx-auto lg:mx-0 my-7 sm:my-8"
+          ></div>
+
+          <!-- Date & Time -->
+          <div class="fade-reveal" data-reveal data-delay="260">
+            <p class="font-display text-xl sm:text-2xl md:text-[1.7rem] font-medium tracking-wide text-[#171614]">
+              09 January 2027 &bull; 10:00 AM IST
+            </p>
+            <p dir="rtl" lang="ar" class="font-arabic text-lg sm:text-xl text-[#4E4A42] mt-1 lg:text-left">
+              ٠٩ يناير ٢٠٢٧ &bull; العاشرة صباحاً
+            </p>
+          </div>
+
+          <!-- Action Row: Primary Confirm Attendance + Secondary Add to Calendar -->
+          <div class="mt-9 sm:mt-11 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4 sm:gap-5 fade-reveal" data-reveal data-delay="320">
+            <a
+              href="#rsvp"
+              data-magnetic
+              data-sound-hover
+              style="--sweep-color: #0C2620;"
+              class="btn-sweep w-full sm:w-auto inline-flex flex-col items-center justify-center bg-[#143A32] text-[#FAF6EE] px-9 py-4 text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#143A32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
+            >
+              <span class="font-sans-ui text-xs uppercase tracking-[0.22em] font-medium">
+                Confirm Attendance
+              </span>
+              <span dir="rtl" lang="ar" class="font-arabic text-base mt-0.5 opacity-95">
+                تأكيد الحضور
+              </span>
+            </a>
+
+            <button
+              id="heroCalendarBtn"
+              type="button"
+              data-magnetic
+              data-sound-hover
+              style="--sweep-color: #7D5D2B;"
+              class="btn-sweep w-full sm:w-auto inline-flex flex-col items-center justify-center bg-[#9E783B] text-[#FAF6EE] px-9 py-4 text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9E783B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
+            >
+              <span class="font-sans-ui text-xs uppercase tracking-[0.22em] font-medium">
+                Add to Calendar
+              </span>
+              <span dir="rtl" lang="ar" class="font-arabic text-base mt-0.5 opacity-95">
+                إضافة إلى التقويم
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: 3D Golden Brass & Arabic Alphabet Diamond Sculpture -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <div
+            id="heroCanvasWrap"
+            class="relative w-full h-[320px] sm:h-[400px] lg:h-[520px] flex items-center justify-center"
+            aria-label="Interactive 3D Diamond Sculpture with Arabic Alphabet Letters"
+          >
+            <canvas id="heroCanvas" class="webgl-stage"></canvas>
+
+            <!-- Graceful Static SVG Fallback if WebGL is Unavailable -->
+            <div id="heroFallback" class="hidden w-64 h-64 sm:w-80 sm:h-80 items-center justify-center">
+              <svg viewBox="0 0 240 240" class="w-full h-full text-[#9E783B]" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="120" cy="120" r="96" opacity="0.5" />
+                <circle cx="120" cy="120" r="76" opacity="0.35" />
+                <polygon points="120,62 178,120 120,178 62,120" fill="#143A32" fill-opacity="0.9" stroke="#9E783B" stroke-width="1.6" />
+                <text x="120" y="132" text-anchor="middle" fill="#FAF6EE" stroke="none" font-family="Amiri, serif" font-size="38">أ</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- SECTION 2 — EVENT COUNTDOWN & HERITAGE PASSAGE (Desert Sage: #DCE7E0)   -->
+  <!-- ======================================================================= -->
+  <section
+    id="countdown"
+    data-section-chime="1"
+    aria-labelledby="countdownHeading"
+    class="relative w-full bg-[#DCE7E0] text-[#12352D] border-t border-b border-[#C5D5CB] overflow-hidden px-6 sm:px-10 md:px-16 py-20 sm:py-24 md:py-28"
+  >
+    <!-- Faint Parallax Architectural Watermark -->
+    <div
+      aria-hidden="true"
+      data-parallax="-0.1"
+      class="pointer-events-none select-none absolute bottom-[-10%] left-[-4%] font-ruqaa text-[14rem] sm:text-[20rem] leading-none text-[#12352D] opacity-[0.04] whitespace-nowrap"
+    >
+      قفا نبك
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left / Center: Countdown Typography & Heritage Passage -->
+        <div class="lg:col-span-8">
+          <!-- Section Heading -->
+          <div class="text-center lg:text-left">
+            <div class="mask-wrap" data-reveal>
+              <h2
+                id="countdownHeading"
+                class="mask-line font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-wide text-[#12352D]"
+              >
+                Time Remaining
+              </h2>
+            </div>
+            <div class="mask-wrap mt-1.5" data-reveal data-delay="80">
+              <p dir="rtl" lang="ar" class="mask-line font-arabic text-xl sm:text-2xl text-[#3A5A50] lg:text-left">
+                الوقت المتبقي للملتقى
+              </p>
+            </div>
+
+            <div
+              data-reveal
+              class="hairline-draw lg:origin-left w-20 h-px bg-[#9A7234] mx-auto lg:mx-0 my-8"
+            ></div>
+          </div>
+
+          <!-- Architectural Countdown Grid (Zero Boxes, Crisp Vertical Hairlines) -->
+          <div id="countdownGrid" class="grid grid-cols-2 sm:grid-cols-4 border-t border-b border-[#B9CCC0] fade-reveal" data-reveal data-delay="120">
+            <!-- Days -->
+            <div class="py-7 sm:py-8 px-3 border-r border-b sm:border-b-0 border-[#B9CCC0] text-center">
+              <span id="cdDays" class="cd-digit font-display text-5xl sm:text-6xl font-normal text-[#12352D] leading-none tabular-nums">
+                00
+              </span>
+              <span class="block w-5 h-px bg-[#9A7234] mx-auto my-3"></span>
+              <span class="block font-sans-ui text-[11px] uppercase tracking-[0.22em] font-medium text-[#12352D]">
+                Days
+              </span>
+              <span dir="rtl" lang="ar" class="block font-arabic text-base sm:text-lg text-[#3A5A50] mt-0.5">
+                أيام
+              </span>
+            </div>
+
+            <!-- Hours -->
+            <div class="py-7 sm:py-8 px-3 sm:border-r border-b sm:border-b-0 border-[#B9CCC0] text-center">
+              <span id="cdHours" class="cd-digit font-display text-5xl sm:text-6xl font-normal text-[#12352D] leading-none tabular-nums">
+                00
+              </span>
+              <span class="block w-5 h-px bg-[#9A7234] mx-auto my-3"></span>
+              <span class="block font-sans-ui text-[11px] uppercase tracking-[0.22em] font-medium text-[#12352D]">
+                Hours
+              </span>
+              <span dir="rtl" lang="ar" class="block font-arabic text-base sm:text-lg text-[#3A5A50] mt-0.5">
+                ساعات
+              </span>
+            </div>
+
+            <!-- Minutes -->
+            <div class="py-7 sm:py-8 px-3 border-r border-[#B9CCC0] text-center">
+              <span id="cdMinutes" class="cd-digit font-display text-5xl sm:text-6xl font-normal text-[#12352D] leading-none tabular-nums">
+                00
+              </span>
+              <span class="block w-5 h-px bg-[#9A7234] mx-auto my-3"></span>
+              <span class="block font-sans-ui text-[11px] uppercase tracking-[0.22em] font-medium text-[#12352D]">
+                Minutes
+              </span>
+              <span dir="rtl" lang="ar" class="block font-arabic text-base sm:text-lg text-[#3A5A50] mt-0.5">
+                دقائق
+              </span>
+            </div>
+
+            <!-- Seconds -->
+            <div class="py-7 sm:py-8 px-3 text-center">
+              <span id="cdSeconds" class="cd-digit font-display text-5xl sm:text-6xl font-normal text-[#12352D] leading-none tabular-nums">
+                00
+              </span>
+              <span class="block w-5 h-px bg-[#9A7234] mx-auto my-3"></span>
+              <span class="block font-sans-ui text-[11px] uppercase tracking-[0.22em] font-medium text-[#12352D]">
+                Seconds
+              </span>
+              <span dir="rtl" lang="ar" class="block font-arabic text-base sm:text-lg text-[#3A5A50] mt-0.5">
+                ثوانٍ
+              </span>
+            </div>
+          </div>
+
+          <!-- Celebration State When Event Date Arrives -->
+          <div id="countdownPassed" class="hidden py-10 border-t border-b border-[#B9CCC0] text-center lg:text-left">
+            <p class="font-display text-3xl sm:text-4xl text-[#12352D]">
+              The Gathering Has Begun
+            </p>
+            <p dir="rtl" lang="ar" class="font-arabic text-2xl sm:text-3xl text-[#9A7234] mt-2 lg:text-left">
+              لقد حان موعد الملتقى أهلاً بكم
+            </p>
+          </div>
+
+          <!-- Heritage Editorial Passage -->
+          <div class="mt-10 text-center lg:text-left fade-reveal" data-reveal data-delay="200">
+            <p class="font-display italic text-xl sm:text-2xl text-[#12352D] leading-relaxed">
+              A morning of remembrance, classical eloquence, and enduring fellowship among generations of <strong class="font-bold text-[#0C2620]">Alumni of arabic department</strong>
+            </p>
+            <p dir="rtl" lang="ar" class="font-arabic text-lg sm:text-xl text-[#3A5A50] mt-2.5 leading-relaxed lg:text-left">
+              صباح مفعم بالذكريات، وبالفصاحة الكلاسيكية، وبالروابط المتينة التي تجمع أجيالا من خريجي قسم اللغة العربية
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: 3D Kinetic Octahedral Lattice & Brass Hourglass Sculpture -->
+        <div class="lg:col-span-4 flex items-center justify-center">
+          <div
+            id="countdownCanvasWrap"
+            class="relative w-full h-[260px] sm:h-[320px] lg:h-[380px] flex items-center justify-center"
+            aria-label="Interactive 3D Crystalline Octahedral Lattice and Brass Meridian Sculpture"
+          >
+            <canvas id="countdownCanvas" class="webgl-stage"></canvas>
+
+            <!-- Graceful Fallback -->
+            <div id="countdownFallback" class="hidden w-52 h-52 items-center justify-center">
+              <svg viewBox="0 0 200 200" class="w-full h-full text-[#9A7234]" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="100" cy="100" r="78" opacity="0.55" />
+                <polygon points="100,28 164,100 100,172 36,100" />
+                <line x1="36" y1="100" x2="164" y2="100" opacity="0.4" />
+                <line x1="100" y1="28" x2="100" y2="172" opacity="0.4" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- SECTION 3 — RSVP ATTENDANCE REGISTRY (Sandstone Linen: #F2E7D8)         -->
+  <!-- ======================================================================= -->
+  <main
+    id="rsvp"
+    data-section-chime="2"
+    aria-labelledby="rsvpHeading"
+    class="relative w-full bg-[#F2E7D8] text-[#1D1916] px-6 sm:px-10 md:px-16 py-24 sm:py-28"
+  >
+    <div class="max-w-xl mx-auto">
+
+      <!-- RSVP Form View -->
+      <div id="rsvpFormView">
+        <!-- Heading -->
+        <div class="text-center mb-12 sm:mb-14">
+          <div class="mask-wrap" data-reveal>
+            <h2
+              id="rsvpHeading"
+              class="mask-line font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-wide text-[#1D1916]"
+            >
+              We would expect your presence
+            </h2>
+          </div>
+          <div class="mask-wrap mt-1.5" data-reveal data-delay="60">
+            <p dir="rtl" lang="ar" class="mask-line font-arabic text-xl sm:text-2xl text-[#8E4B32]">
+              نتوقع حضوركم
+            </p>
+          </div>
+          <div class="mask-wrap mt-5" data-reveal data-delay="110">
+            <p class="mask-line font-display italic text-xl sm:text-2xl text-[#5D534A]">
+              Please assure your participation
+            </p>
+          </div>
+          <div class="mask-wrap mt-1" data-reveal data-delay="150">
+            <p dir="rtl" lang="ar" class="mask-line font-arabic text-lg sm:text-xl text-[#5D534A]">
+              يرجى تأكيد مشاركتكم
+            </p>
+          </div>
+          <div data-reveal class="hairline-draw w-16 h-px bg-[#8E4B32] mx-auto mt-7"></div>
+        </div>
+
+        <form id="rsvpForm" novalidate class="space-y-12 fade-reveal" data-reveal data-delay="120">
+          <!-- Field 1: Full Name (Bottom-Border Underline Only) -->
+          <div>
+            <label for="guestName" class="block">
+              <span class="block font-sans-ui text-xs uppercase tracking-[0.22em] font-semibold text-[#1D1916]">
+                Full Name
+              </span>
+              <span dir="rtl" lang="ar" class="block font-arabic text-lg text-[#5D534A] mt-0.5 text-left">
+                الاسم الكامل
+              </span>
+            </label>
+
+            <input
+              id="guestName"
+              name="guestName"
+              type="text"
+              autocomplete="name"
+              required
+              placeholder="Enter your full name"
+              class="arch-input w-full mt-3 py-3 text-lg text-[#1D1916] font-sans-ui"
+            />
+
+            <!-- Inline Validation Error -->
+            <p id="nameError" class="hidden mt-2.5 text-sm text-[#8E4B32]" role="alert">
+              <span class="block font-sans-ui font-medium">Please enter your full name to continue.</span>
+              <span dir="rtl" lang="ar" class="block font-arabic text-base mt-0.5 text-left">
+                يرجى إدخال الاسم الكامل للمتابعة
+              </span>
+            </p>
+          </div>
+
+          <!-- Field 2: Phone Number (Bottom-Border Underline Only) -->
+          <div>
+            <label for="guestPhone" class="block">
+              <span class="block font-sans-ui text-xs uppercase tracking-[0.22em] font-semibold text-[#1D1916]">
+                Phone Number
+              </span>
+              <span dir="rtl" lang="ar" class="block font-arabic text-lg text-[#5D534A] mt-0.5 text-left">
+                رقم الهاتف
+              </span>
+            </label>
+
+            <input
+              id="guestPhone"
+              name="guestPhone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              required
+              placeholder="e.g. +91 98765 43210"
+              class="arch-input w-full mt-3 py-3 text-lg text-[#1D1916] font-sans-ui"
+            />
+
+            <!-- Inline Validation Error -->
+            <p id="phoneError" class="hidden mt-2.5 text-sm text-[#8E4B32]" role="alert">
+              <span class="block font-sans-ui font-medium">Please enter a valid phone number to continue.</span>
+              <span dir="rtl" lang="ar" class="block font-arabic text-base mt-0.5 text-left">
+                يرجى إدخال رقم هاتف صحيح للمتابعة
+              </span>
+            </p>
+          </div>
+
+          <!-- Field 3: People Who May Accompany You Stepper -->
+          <div class="pt-1">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+              <div>
+                <span class="block font-sans-ui text-xs uppercase tracking-[0.22em] font-semibold text-[#1D1916]">
+                  People who may accompany you
+                </span>
+                <span dir="rtl" lang="ar" class="block font-arabic text-lg text-[#5D534A] mt-0.5 text-left">
+                  عدد الحضور معكم
+                </span>
+              </div>
+
+              <!-- Architectural Stepper Controls -->
+              <div class="flex items-center gap-6 self-start sm:self-end">
+                <button
+                  id="decreaseCountBtn"
+                  type="button"
+                  data-sound-hover
+                  aria-label="Decrease guest count"
+                  class="w-12 h-12 flex items-center justify-center bg-[#E2D3BF] text-[#1D1916] hover:bg-[#8E4B32] hover:text-[#FAF6EE] active:bg-[#6E3824] text-2xl font-light leading-none transition-colors duration-200 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#143A32]"
+                >
+                  &minus;
+                </button>
+
+                <span
+                  id="guestCountDisplay"
+                  aria-live="polite"
+                  class="font-display text-5xl font-medium text-[#143A32] min-w-[3.2rem] text-center tabular-nums leading-none"
+                >
+                  1
+                </span>
+
+                <button
+                  id="increaseCountBtn"
+                  type="button"
+                  data-sound-hover
+                  aria-label="Increase guest count"
+                  class="w-12 h-12 flex items-center justify-center bg-[#E2D3BF] text-[#1D1916] hover:bg-[#143A32] hover:text-[#FAF6EE] active:bg-[#0C2620] text-2xl font-light leading-none transition-colors duration-200 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#143A32]"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Submit Button (Deep Emerald with Ink-Sweep Hover) -->
+          <div class="pt-4">
+            <button
+              id="submitRsvpBtn"
+              type="submit"
+              data-magnetic
+              data-sound-hover
+              style="--sweep-color: #0C2620;"
+              class="btn-sweep w-full flex flex-col items-center justify-center bg-[#143A32] disabled:opacity-70 disabled:cursor-not-allowed text-[#FAF6EE] py-4 px-8 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#143A32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2E7D8]"
+            >
+              <span id="submitBtnEn" class="font-sans-ui text-xs sm:text-[13px] uppercase tracking-[0.24em] font-medium">
+                Submit
+              </span>
+              <span id="submitBtnAr" dir="rtl" lang="ar" class="font-arabic text-base sm:text-lg mt-1 opacity-95">
+                إرسال
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Pure Typographic Confirmation View (Zero Card Boxes) -->
+      <div id="rsvpConfirmationView" class="hidden text-center py-4">
+        <div class="w-16 h-px bg-[#9E783B] mx-auto mb-8"></div>
+
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-wide text-[#143A32]">
+          Attendance Confirmed
+        </h2>
+        <p dir="rtl" lang="ar" class="font-arabic text-2xl sm:text-3xl text-[#143A32] mt-2">
+          تم تأكيد الحضور بنجاح
+        </p>
+
+        <p class="font-display italic text-lg sm:text-xl text-[#5D534A] mt-5">
+          We are honoured by your presence and look forward to welcoming you.
+        </p>
+        <p dir="rtl" lang="ar" class="font-arabic text-lg text-[#5D534A] mt-1">
+          نتشرف بحضوركم ونسعد بلقائكم في الملتقى
+        </p>
+
+        <div class="w-full max-w-sm h-px bg-[#D3C2AC] mx-auto my-9"></div>
+
+        <!-- Confirmed Details -->
+        <div class="space-y-6">
+          <div>
+            <p class="font-sans-ui text-[11px] uppercase tracking-[0.22em] text-[#6E6359]">
+              Full Name
+            </p>
+            <p dir="rtl" lang="ar" class="font-arabic text-sm text-[#6E6359]">
+              الاسم الكامل
+            </p>
+            <p id="confirmedNameText" class="font-display text-3xl text-[#1D1916] mt-1.5 font-medium"></p>
+          </div>
+
+          <div>
+            <p class="font-sans-ui text-[11px] uppercase tracking-[0.22em] text-[#6E6359]">
+              Phone Number
+            </p>
+            <p dir="rtl" lang="ar" class="font-arabic text-sm text-[#6E6359]">
+              رقم الهاتف
+            </p>
+            <p id="confirmedPhoneText" dir="ltr" class="font-display text-2xl sm:text-3xl text-[#1D1916] mt-1.5 font-medium tabular-nums"></p>
+          </div>
+
+          <div>
+            <p class="font-sans-ui text-[11px] uppercase tracking-[0.22em] text-[#6E6359]">
+              People who may accompany you
+            </p>
+            <p dir="rtl" lang="ar" class="font-arabic text-sm text-[#6E6359]">
+              عدد الحضور معكم
+            </p>
+            <p id="confirmedCountText" class="font-display text-4xl text-[#143A32] mt-1 font-medium tabular-nums"></p>
+          </div>
+        </div>
+
+        <div class="w-full max-w-sm h-px bg-[#D3C2AC] mx-auto my-9"></div>
+
+        <!-- Confirmation Actions -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+          <button
+            id="confirmCalendarBtn"
+            type="button"
+            data-magnetic
+            data-sound-hover
+            style="--sweep-color: #7D5D2B;"
+            class="btn-sweep w-full sm:w-auto inline-flex flex-col items-center justify-center bg-[#9E783B] text-[#FAF6EE] px-8 py-3.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9E783B]"
+          >
+            <span class="font-sans-ui text-xs uppercase tracking-[0.2em] font-medium">
+              Add to Calendar
+            </span>
+            <span dir="rtl" lang="ar" class="font-arabic text-base mt-0.5 opacity-95">
+              إضافة إلى التقويم
+            </span>
+          </button>
+
+          <button
+            id="registerAnotherBtn"
+            type="button"
+            data-sound-hover
+            class="inline-flex flex-col items-center justify-center border-b border-[#8E4B32] text-[#8E4B32] hover:text-[#1D1916] hover:border-[#1D1916] py-2 px-2 transition-colors cursor-pointer focus:outline-none"
+          >
+            <span class="font-sans-ui text-xs uppercase tracking-[0.2em] font-medium">
+              Register Another Guest
+            </span>
+            <span dir="rtl" lang="ar" class="font-arabic text-base mt-0.5">
+              تسجيل ضيف آخر
+            </span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Background Theme Music -->
+  <audio id="themeAudio" loop preload="auto" aria-hidden="true">
+    <source src="theme-music.mp3.mpeg" type="audio/mpeg" />
+  </audio>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC: BACKEND, 3D WEBGL, SOUND STUDIO, MOTION & COUNTDOWN  -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. LIVE GOOGLE SHEETS BACKEND & THEME AUDIO CONFIGURATION
+     * =========================================================================
+     */
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzulCbdJFVyKqpoHoBlboTbG_Uj8eSTiXX1iIV9NON0T8LNhMYcpshLBgTkxnckaTU0/exec";
+    const THEME_AUDIO_URL = "theme-music.mp3.mpeg";
+
+    function isBackendConfigured() {
+      return (
+        typeof GOOGLE_SCRIPT_URL === "string" &&
+        GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/macros/s/") &&
+        GOOGLE_SCRIPT_URL.includes("/exec")
+      );
+    }
+
+    async function postToGoogleSheet(payload) {
+      if (!isBackendConfigured()) return false;
+      const bodyStr = JSON.stringify(payload);
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyStr,
+          redirect: "follow"
+        });
+        if (res && res.ok) return true;
+      } catch (_) {
+        // Fallback to no-cors so Google Apps Script still receives the POST reliably
+      }
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyStr
+        });
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function trackSilentPageView() {
+      if (!isBackendConfigured()) return;
+      try {
+        if (sessionStorage.getItem("wmo_alumni_view_recorded_v1")) return;
+        sessionStorage.setItem("wmo_alumni_view_recorded_v1", "1");
+      } catch (_) {
+        // Ignore storage restrictions in private browsing or sandboxed frames
+      }
+
+      postToGoogleSheet({
+        action: "view",
+        timestamp: new Date().toISOString()
+      }).catch(() => {});
+    }
+
+    /**
+     * =========================================================================
+     * 2. THEME MUSIC AUDIO ENGINE (theme-music.mp3.mpeg)
+     *    - Smooth fade-in / fade-out HTML5 Audio playback
+     *    - Loops seamlessly and unlocks cleanly on first user interaction
+     * =========================================================================
+     */
+    const ThemeMusicEngine = (() => {
+      let audioEl = null;
+      let soundEnabled = true;
+      let fadeRafId = null;
+      let unlockAttached = false;
+
+      // Balanced background music volume
+      const TARGET_VOLUME = 0.45;
+      const UNLOCK_EVENTS = ["pointerdown", "touchstart", "click", "keydown"];
+
+      function getAudioElement() {
+        if (audioEl) return audioEl;
+        const existing = document.getElementById("themeAudio");
+        if (existing) {
+          audioEl = existing;
+        } else {
+          audioEl = new Audio(THEME_AUDIO_URL);
+          audioEl.loop = true;
+          audioEl.preload = "auto";
+        }
+        audioEl.loop = true;
+        audioEl.volume = 0;
+        return audioEl;
+      }
+
+      function cancelFade() {
+        if (fadeRafId !== null) {
+          cancelAnimationFrame(fadeRafId);
+          fadeRafId = null;
+        }
+      }
+
+      function fadeVolume(targetVol, durationSec, onComplete) {
+        const el = getAudioElement();
+        cancelFade();
+
+        const startVol = el.volume;
+        const durationMs = Math.max(0, durationSec * 1000);
+        if (durationMs === 0 || Math.abs(targetVol - startVol) < 0.001) {
+          el.volume = Math.min(1, Math.max(0, targetVol));
+          if (onComplete) onComplete();
+          return;
+        }
+
+        const startTime = performance.now();
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / durationMs);
+          const eased = 1 - Math.pow(1 - progress, 2);
+          el.volume = Math.min(1, Math.max(0, startVol + (targetVol - startVol) * eased));
+          if (progress < 1) {
+            fadeRafId = requestAnimationFrame(step);
+          } else {
+            fadeRafId = null;
+            if (onComplete) onComplete();
+          }
+        }
+
+        fadeRafId = requestAnimationFrame(step);
+      }
+
+      function removeUnlockListeners() {
+        if (!unlockAttached) return;
+        unlockAttached = false;
+        UNLOCK_EVENTS.forEach((evt) => {
+          window.removeEventListener(evt, handleUnlock, { passive: true });
+        });
+      }
+
+      function handleUnlock(e) {
+        if (!soundEnabled) {
+          removeUnlockListeners();
+          return;
+        }
+        // Let dedicated audio buttons handle their own clicks without race conditions
+        if (
+          e &&
+          e.target &&
+          e.target.closest &&
+          (e.target.closest("#soundToggleBtn") || e.target.closest("#splashWelcomeBtn"))
+        ) {
+          return;
+        }
+        tryStartPlayback(1.4);
+      }
+
+      function attachUnlockListeners() {
+        if (unlockAttached) return;
+        unlockAttached = true;
+        UNLOCK_EVENTS.forEach((evt) => {
+          window.addEventListener(evt, handleUnlock, { passive: true });
+        });
+      }
+
+      function tryStartPlayback(fadeDuration = 1.4) {
+        if (!soundEnabled) return;
+        const el = getAudioElement();
+
+        if (!el.paused) {
+          removeUnlockListeners();
+          fadeVolume(TARGET_VOLUME, fadeDuration);
+          return;
+        }
+
+        const playPromise = el.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              if (!soundEnabled) {
+                el.pause();
+                return;
+              }
+              removeUnlockListeners();
+              fadeVolume(TARGET_VOLUME, fadeDuration);
+            })
+            .catch(() => {
+              // Autoplay blocked by browser policy; wait for a valid user gesture
+              attachUnlockListeners();
+            });
+        } else {
+          removeUnlockListeners();
+          fadeVolume(TARGET_VOLUME, fadeDuration);
+        }
+      }
+
+      return {
+        initAutoPlay() {
+          soundEnabled = true;
+          tryStartPlayback(1.4);
+          attachUnlockListeners();
+        },
+
+        enableAndPlay(fadeDuration = 0.9) {
+          soundEnabled = true;
+          tryStartPlayback(fadeDuration);
+          return soundEnabled;
+        },
+
+        toggle() {
+          soundEnabled = !soundEnabled;
+          if (soundEnabled) {
+            tryStartPlayback(0.8);
+          } else {
+            removeUnlockListeners();
+            const el = getAudioElement();
+            fadeVolume(0, 0.8, () => {
+              if (!soundEnabled) {
+                el.pause();
+              }
+            });
+          }
+          return soundEnabled;
+        }
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 3. THREE.JS 3D ARCHITECTURAL SCULPTURES (HERO & COUNTDOWN)
+     * =========================================================================
+     */
+    const scrollState = { y: 0, velocity: 0, lastY: 0, mouseX: 0, mouseY: 0 };
+
+    function init3DScenes() {
+      const heroCanvas = document.getElementById("heroCanvas");
+      const heroWrap = document.getElementById("heroCanvasWrap");
+      const heroFallback = document.getElementById("heroFallback");
+
+      const cdCanvas = document.getElementById("countdownCanvas");
+      const cdWrap = document.getElementById("countdownCanvasWrap");
+      const cdFallback = document.getElementById("countdownFallback");
+
+      if (typeof THREE === "undefined") {
+        if (heroFallback) heroFallback.classList.replace("hidden", "flex");
+        if (cdFallback) cdFallback.classList.replace("hidden", "flex");
+        return null;
+      }
+
+      const scenes = [];
+
+      // --- SCENE A: HERO GOLDEN ASTROLABE & RUB EL HIZB ARMILLARY SPHERE ---
+      try {
+        const renderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x000000, 0);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+        camera.position.set(0, 0, 7.6);
+
+        // Soft Studio Lighting
+        const hemi = new THREE.HemisphereLight(0xfff9ee, 0xc8b89d, 1.15);
+        scene.add(hemi);
+
+        const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.65);
+        keyLight.position.set(5, 6, 7);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x143a32, 0.75);
+        rimLight.position.set(-6, -4, 3);
+        scene.add(rimLight);
+
+        // Physically Based Materials
+        const goldMat = new THREE.MeshStandardMaterial({
+          color: 0xb08844,
+          metalness: 0.82,
+          roughness: 0.24
+        });
+
+        const limestoneMat = new THREE.MeshStandardMaterial({
+          color: 0xe6dccb,
+          metalness: 0.08,
+          roughness: 0.78
+        });
+
+        const emeraldMat = new THREE.MeshStandardMaterial({
+          color: 0x143a32,
+          metalness: 0.35,
+          roughness: 0.34,
+          flatShading: true
+        });
+
+        const root = new THREE.Group();
+        scene.add(root);
+
+        // Fine Meridian Brass Rings (Armillary Sphere)
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.028, 20, 96), goldMat);
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.02, 16, 96), goldMat);
+        ring2.rotation.x = Math.PI / 2.4;
+        ring2.rotation.y = Math.PI / 5;
+
+        const ring3 = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.022, 16, 96), limestoneMat);
+        ring3.rotation.y = Math.PI / 2.2;
+        ring3.rotation.x = -Math.PI / 6;
+
+        root.add(ring1, ring2, ring3);
+
+        // Central Faceted Diamond (Octahedron) with Basic Arabic Alphabet Letters on Every Face
+        const diamondRadius = 1.08;
+        const diamondGroup = new THREE.Group();
+        const diamondGeo = new THREE.OctahedronGeometry(diamondRadius, 0);
+        const coreOuter = new THREE.Mesh(diamondGeo, emeraldMat);
+        const coreEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(diamondGeo),
+          new THREE.LineBasicMaterial({ color: 0xd4ae6a, transparent: true, opacity: 0.9 })
+        );
+        const coreWire = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.32, 0),
+          new THREE.MeshBasicMaterial({ color: 0x9e783b, wireframe: true, transparent: true, opacity: 0.36 })
+        );
+
+        diamondGroup.add(coreOuter, coreEdges);
+
+        // Attach one Arabic alphabet letter flush on each of the 8 triangular diamond faces
+        const arabicLetters = ["أ", "ب", "ت", "ث", "ج", "ح", "خ", "د"];
+        const faceOctants = [
+          [ 1,  1,  1],
+          [-1,  1,  1],
+          [-1,  1, -1],
+          [ 1,  1, -1],
+          [ 1, -1,  1],
+          [-1, -1,  1],
+          [-1, -1, -1],
+          [ 1, -1, -1]
+        ];
+
+        const letterTextures = [];
+        function drawArabicLetterCanvas(canvas, letter) {
+          const ctx2d = canvas.getContext("2d");
+          ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+          ctx2d.textAlign = "center";
+          ctx2d.textBaseline = "middle";
+          ctx2d.font = "700 148px 'Amiri', Georgia, serif";
+          ctx2d.lineWidth = 4;
+          ctx2d.strokeStyle = "rgba(158, 120, 59, 0.85)";
+          ctx2d.strokeText(letter, canvas.width / 2, canvas.height / 2 + 6);
+          ctx2d.fillStyle = "#FAF6EE";
+          ctx2d.fillText(letter, canvas.width / 2, canvas.height / 2 + 6);
+        }
+
+        const worldUp = new THREE.Vector3(0, 1, 0);
+        const letterPlaneGeo = new THREE.PlaneGeometry(0.56, 0.56);
+
+        faceOctants.forEach(([sx, sy, sz], i) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 256;
+          canvas.height = 256;
+          drawArabicLetterCanvas(canvas, arabicLetters[i]);
+
+          const texture = new THREE.CanvasTexture(canvas);
+          texture.anisotropy = 4;
+          letterTextures.push({ canvas, texture, letter: arabicLetters[i] });
+
+          const letterMat = new THREE.MeshBasicMaterial({
+            map: texture,
+            transparent: true,
+            depthWrite: false,
+            polygonOffset: true,
+            polygonOffsetFactor: -2
+          });
+
+          const letterMesh = new THREE.Mesh(letterPlaneGeo, letterMat);
+
+          // Exact face centroid and outward unit normal for OctahedronGeometry(diamondRadius, 0)
+          const normal = new THREE.Vector3(sx, sy, sz).normalize();
+          const centroid = new THREE.Vector3(
+            (sx * diamondRadius) / 3,
+            (sy * diamondRadius) / 3,
+            (sz * diamondRadius) / 3
+          );
+          letterMesh.position.copy(centroid).addScaledVector(normal, 0.025);
+
+          // Construct upright right-handed tangent basis (right, up, normal)
+          const right = new THREE.Vector3().crossVectors(worldUp, normal).normalize();
+          const up = new THREE.Vector3().crossVectors(normal, right).normalize();
+          const basis = new THREE.Matrix4().makeBasis(right, up, normal);
+          letterMesh.quaternion.setFromRotationMatrix(basis);
+
+          diamondGroup.add(letterMesh);
+        });
+
+        // Re-render letter textures once Google Fonts (Amiri) finish loading
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            letterTextures.forEach(({ canvas, texture, letter }) => {
+              drawArabicLetterCanvas(canvas, letter);
+              texture.needsUpdate = true;
+            });
+          });
+        }
+
+        root.add(diamondGroup, coreWire);
+
+        // Subtle Floating Sunlit Dust Particles
+        const particleCount = 65;
+        const pPositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          const r = 1.6 + Math.random() * 2.2;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          pPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          pPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+          pPositions[i * 3 + 2] = r * Math.cos(phi);
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
+        const pMat = new THREE.PointsMaterial({
+          color: 0x9e783b,
+          size: 0.045,
+          transparent: true,
+          opacity: 0.55
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        root.add(particles);
+
+        function resizeHero() {
+          const w = heroWrap.clientWidth || 320;
+          const h = heroWrap.clientHeight || 360;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        resizeHero();
+
+        let targetRotX = 0, targetRotY = 0;
+        scenes.push({
+          resize: resizeHero,
+          update(t) {
+            targetRotX += (scrollState.mouseY * 0.35 - targetRotX) * 0.05;
+            targetRotY += (scrollState.mouseX * 0.45 - targetRotY) * 0.05;
+
+            root.rotation.y = t * 0.22 + targetRotY + scrollState.y * 0.0012;
+            root.rotation.x = Math.sin(t * 0.35) * 0.12 + targetRotX;
+
+            ring2.rotation.z = t * 0.18;
+            ring3.rotation.z = -t * 0.14;
+            diamondGroup.rotation.y = -t * 0.42;
+            diamondGroup.rotation.x = Math.sin(t * 0.45) * 0.18;
+            coreWire.rotation.y = t * 0.25;
+            particles.rotation.y = -t * 0.08;
+
+            renderer.render(scene, camera);
+          }
+        });
+      } catch (_) {
+        if (heroFallback) heroFallback.classList.replace("hidden", "flex");
+      }
+
+      // --- SCENE B: COUNTDOWN KINETIC OCTAHEDRAL LATTICE & BRASS HOURGLASS ---
+      try {
+        const renderer2 = new THREE.WebGLRenderer({ canvas: cdCanvas, alpha: true, antialias: true });
+        renderer2.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer2.setClearColor(0x000000, 0);
+
+        const scene2 = new THREE.Scene();
+        const camera2 = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+        camera2.position.set(0, 0, 6.4);
+
+        const hemi2 = new THREE.HemisphereLight(0xf4faf6, 0x7e9689, 1.2);
+        scene2.add(hemi2);
+
+        const dir2 = new THREE.DirectionalLight(0xfff7e8, 1.55);
+        dir2.position.set(4, 5, 6);
+        scene2.add(dir2);
+
+        const brassMat = new THREE.MeshStandardMaterial({
+          color: 0xa97f3b,
+          metalness: 0.84,
+          roughness: 0.24
+        });
+
+        // Translucent emerald-tinted crystal glass for the hourglass bulbs
+        const crystalMat = new THREE.MeshStandardMaterial({
+          color: 0x164439,
+          metalness: 0.18,
+          roughness: 0.14,
+          transparent: true,
+          opacity: 0.22,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+
+        // Warm shimmering desert-gold sand material
+        const sandMat = new THREE.MeshStandardMaterial({
+          color: 0xc68a32,
+          emissive: 0x523108,
+          emissiveIntensity: 0.22,
+          metalness: 0.32,
+          roughness: 0.58,
+          flatShading: true
+        });
+
+        // Soft circular glowing droplet texture for falling golden sand grains
+        const grainCanvas = document.createElement("canvas");
+        grainCanvas.width = 64;
+        grainCanvas.height = 64;
+        const gCtx = grainCanvas.getContext("2d");
+        const grad = gCtx.createRadialGradient(32, 32, 3, 32, 32, 30);
+        grad.addColorStop(0, "rgba(255, 240, 196, 1)");
+        grad.addColorStop(0.45, "rgba(218, 158, 60, 0.98)");
+        grad.addColorStop(0.78, "rgba(176, 118, 34, 0.55)");
+        grad.addColorStop(1, "rgba(154, 100, 26, 0)");
+        gCtx.fillStyle = grad;
+        gCtx.fillRect(0, 0, 64, 64);
+        const grainTex = new THREE.CanvasTexture(grainCanvas);
+
+        const cdRoot = new THREE.Group();
+        scene2.add(cdRoot);
+
+        // Hourglass Assembly (Glass Cones, Brass Caps, Sand Chambers & Falling Grains)
+        const hourglassGroup = new THREE.Group();
+        cdRoot.add(hourglassGroup);
+
+        const coneGeo = new THREE.ConeGeometry(0.92, 1.24, 6);
+        const edgeMat = new THREE.LineBasicMaterial({ color: 0x12352d, transparent: true, opacity: 0.45 });
+
+        const coneTop = new THREE.Mesh(coneGeo, crystalMat);
+        coneTop.position.y = 0.64;
+        coneTop.rotation.x = Math.PI;
+        coneTop.add(new THREE.LineSegments(new THREE.EdgesGeometry(coneGeo), edgeMat));
+
+        const coneBot = new THREE.Mesh(coneGeo, crystalMat);
+        coneBot.position.y = -0.64;
+        coneBot.add(new THREE.LineSegments(new THREE.EdgesGeometry(coneGeo), edgeMat));
+
+        // Brass Hexagonal End Caps & Waist Collar
+        const capGeo = new THREE.TorusGeometry(0.92, 0.032, 12, 6);
+        const capTop = new THREE.Mesh(capGeo, brassMat);
+        capTop.rotation.x = Math.PI / 2;
+        capTop.rotation.z = Math.PI / 6;
+        capTop.position.y = 1.26;
+
+        const capBot = new THREE.Mesh(capGeo, brassMat);
+        capBot.rotation.x = Math.PI / 2;
+        capBot.rotation.z = Math.PI / 6;
+        capBot.position.y = -1.26;
+
+        const waistCollar = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.026, 12, 32), brassMat);
+        waistCollar.rotation.x = Math.PI / 2;
+
+        // Upper Draining Sand Cone (Apex anchored at neck y = 0.04)
+        const sandTopGeo = new THREE.ConeGeometry(0.81, 1.08, 6);
+        sandTopGeo.rotateX(Math.PI);
+        sandTopGeo.translate(0, 0.54, 0);
+        const sandTop = new THREE.Mesh(sandTopGeo, sandMat);
+        sandTop.position.y = 0.04;
+
+        // Lower Accumulating Sand Mound (Base anchored at bottom plate y = -1.23)
+        const sandBotGeo = new THREE.ConeGeometry(0.83, 1.04, 6);
+        sandBotGeo.translate(0, 0.52, 0);
+        const sandBot = new THREE.Mesh(sandBotGeo, sandMat);
+        sandBot.position.y = -1.23;
+
+        // Delicate Luminous Golden Sand Thread Pouring Through the Neck
+        const streamGeo = new THREE.CylinderGeometry(0.018, 0.028, 1, 8);
+        const streamMat = new THREE.MeshBasicMaterial({
+          color: 0xdba03e,
+          transparent: true,
+          opacity: 0.92
+        });
+        const sandStream = new THREE.Mesh(streamGeo, streamMat);
+
+        // Animated Falling Golden Sand Grains + Mound Splash Sparkles
+        const grainCount = 120;
+        const grainPositions = new Float32Array(grainCount * 3);
+        const grainState = [];
+        for (let i = 0; i < grainCount; i++) {
+          const isAmbient = i >= 92;
+          grainState.push({
+            t: Math.random(),
+            speed: isAmbient ? 0.16 + Math.random() * 0.14 : 0.68 + Math.random() * 0.48,
+            angle: Math.random() * Math.PI * 2,
+            radial: isAmbient ? 0.16 + Math.random() * 0.42 : 0.012 + Math.random() * 0.055,
+            splash: 0.12 + Math.random() * 0.24,
+            ambient: isAmbient,
+            topHalf: Math.random() > 0.5
+          });
+        }
+        const grainGeo = new THREE.BufferGeometry();
+        grainGeo.setAttribute("position", new THREE.BufferAttribute(grainPositions, 3));
+        const grainMat = new THREE.PointsMaterial({
+          map: grainTex,
+          color: 0xffd27d,
+          size: 0.135,
+          transparent: true,
+          opacity: 0.96,
+          depthWrite: false,
+          blending: THREE.NormalBlending
+        });
+        const sandGrains = new THREE.Points(grainGeo, grainMat);
+        sandGrains.frustumCulled = false;
+
+        hourglassGroup.add(
+          sandTop,
+          sandBot,
+          sandStream,
+          sandGrains,
+          coneTop,
+          coneBot,
+          capTop,
+          capBot,
+          waistCollar
+        );
+
+        // Crystalline Octahedral Wireframe Lattice
+        const lattice = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.75, 1),
+          new THREE.MeshBasicMaterial({ color: 0x12352d, wireframe: true, transparent: true, opacity: 0.18 })
+        );
+
+        // Brass Meridian Rings
+        const meridian1 = new THREE.Mesh(new THREE.TorusGeometry(1.94, 0.028, 16, 84), brassMat);
+        const meridian2 = new THREE.Mesh(new THREE.TorusGeometry(1.64, 0.022, 16, 84), brassMat);
+        meridian2.rotation.y = Math.PI / 2;
+
+        cdRoot.add(lattice, meridian1, meridian2);
+
+        function resizeCd() {
+          const w = cdWrap.clientWidth || 260;
+          const h = cdWrap.clientHeight || 280;
+          renderer2.setSize(w, h, false);
+          camera2.aspect = w / h;
+          camera2.updateProjectionMatrix();
+        }
+        resizeCd();
+
+        let spinBoost = 0;
+        let lastTime = 0;
+        const CYCLE_SEC = 14.0;
+        const FLOW_END = 0.87;
+
+        scenes.push({
+          resize: resizeCd,
+          update(t) {
+            const dt = lastTime === 0 ? 0.016 : Math.min(0.05, Math.max(0.001, t - lastTime));
+            lastTime = t;
+
+            spinBoost += (Math.min(Math.abs(scrollState.velocity) * 0.0025, 0.08) - spinBoost) * 0.08;
+            cdRoot.rotation.y += 0.0045 + spinBoost;
+            cdRoot.rotation.x = Math.sin(t * 0.38) * 0.14;
+            meridian1.rotation.x = t * 0.22;
+            meridian2.rotation.z = -t * 0.28;
+            lattice.rotation.y = -t * 0.15;
+
+            // Hourglass Sand Flow & Graceful 180-Degree Flip Cycle (Safe non-negative phase)
+            const safeT = Math.max(0, t);
+            const cyclePhase = (((safeT % CYCLE_SEC) + CYCLE_SEC) % CYCLE_SEC) / CYCLE_SEC;
+            let flowProgress = 0;
+            let streamAlpha = 1;
+
+            if (cyclePhase < FLOW_END) {
+              flowProgress = Math.min(1, Math.max(0, cyclePhase / FLOW_END));
+              hourglassGroup.rotation.z = 0;
+              // Soft fade-in right after flip and fade-out just before flip
+              const fadeIn = Math.min(1, flowProgress / 0.06);
+              const fadeOut = Math.min(1, (1 - flowProgress) / 0.06);
+              streamAlpha = Math.min(fadeIn, fadeOut);
+            } else {
+              flowProgress = 1;
+              const flipT = Math.min(1, Math.max(0, (cyclePhase - FLOW_END) / (1 - FLOW_END)));
+              // Smooth easeInOutCubic 180-degree flip
+              const easedFlip = flipT < 0.5
+                ? 4 * flipT * flipT * flipT
+                : 1 - Math.pow(-2 * flipT + 2, 3) / 2;
+              hourglassGroup.rotation.z = easedFlip * Math.PI;
+              streamAlpha = 0;
+            }
+
+            // Update Upper Draining Sand & Lower Accumulating Sand Mound
+            const topScale = Math.max(0.14, 0.92 * Math.pow(Math.max(0, 1 - flowProgress), 0.48));
+            sandTop.scale.set(topScale, topScale, topScale);
+
+            const botHeightScale = 0.14 + 0.76 * Math.pow(flowProgress, 0.72);
+            const botRadiusScale = 0.30 + 0.64 * Math.pow(flowProgress, 0.52);
+            sandBot.scale.set(botRadiusScale, botHeightScale, botRadiusScale);
+
+            // Position & shimmer the pouring sand thread from neck (y = 0.04) to bottom mound peak
+            const moundPeakY = -1.23 + 1.04 * botHeightScale;
+            const streamTopY = 0.06;
+            const streamLen = Math.max(0.05, streamTopY - moundPeakY);
+            sandStream.scale.set(1 + Math.sin(safeT * 22) * 0.14, streamLen, 1 + Math.cos(safeT * 19) * 0.14);
+            sandStream.position.y = (streamTopY + moundPeakY) * 0.5;
+            streamMat.opacity = streamAlpha * (0.82 + Math.sin(safeT * 16) * 0.12);
+
+            // Animate Falling Sand Grains with Gravity + Mound Scatter
+            const posArr = grainGeo.attributes.position.array;
+            for (let i = 0; i < grainCount; i++) {
+              const g = grainState[i];
+              g.t = (g.t + dt * g.speed) % 1;
+
+              if (g.ambient) {
+                // Soft drifting golden micro-sparkles inside the glass chambers
+                const driftAngle = g.angle + t * 0.55;
+                const yBase = g.topHalf ? 0.25 + g.t * 0.75 : -0.25 - g.t * 0.75;
+                const maxR = Math.max(0.06, (Math.abs(yBase) / 1.24) * 0.65);
+                const r = Math.min(g.radial, maxR);
+                posArr[i * 3] = Math.cos(driftAngle) * r;
+                posArr[i * 3 + 1] = yBase;
+                posArr[i * 3 + 2] = Math.sin(driftAngle) * r;
+              } else {
+                // Falling stream grains: funnel (0..0.18) -> gravity drop (0.18..0.84) -> gentle splash on mound (0.84..1.0)
+                if (g.t < 0.18) {
+                  const u = g.t / 0.18;
+                  const r = (1 - u) * 0.12 * topScale;
+                  posArr[i * 3] = Math.cos(g.angle + t * 3) * r;
+                  posArr[i * 3 + 1] = 0.18 * (1 - u) + 0.02;
+                  posArr[i * 3 + 2] = Math.sin(g.angle + t * 3) * r;
+                } else if (g.t < 0.84) {
+                  const u = (g.t - 0.18) / 0.66;
+                  const grav = u * u;
+                  const y = 0.02 - grav * (0.02 - moundPeakY);
+                  const wobble = g.radial * (0.6 + u * 0.9);
+                  posArr[i * 3] = Math.cos(g.angle + u * 6) * wobble;
+                  posArr[i * 3 + 1] = y;
+                  posArr[i * 3 + 2] = Math.sin(g.angle + u * 6) * wobble;
+                } else {
+                  const u = (g.t - 0.84) / 0.16;
+                  const r = u * g.splash * botRadiusScale;
+                  const hop = Math.sin(u * Math.PI) * 0.065;
+                  posArr[i * 3] = Math.cos(g.angle) * r;
+                  posArr[i * 3 + 1] = moundPeakY + hop - u * 0.08;
+                  posArr[i * 3 + 2] = Math.sin(g.angle) * r;
+                }
+              }
+            }
+            grainGeo.attributes.position.needsUpdate = true;
+            grainMat.opacity = Math.max(0.18, streamAlpha * 0.95);
+
+            renderer2.render(scene2, camera2);
+          }
+        });
+      } catch (_) {
+        if (cdFallback) cdFallback.classList.replace("hidden", "flex");
+      }
+
+      window.addEventListener("resize", () => {
+        scenes.forEach((s) => s.resize());
+      });
+
+      return scenes;
+    }
+
+    /**
+     * =========================================================================
+     * 4. LIVE COUNTDOWN TIMER (09 JANUARY 2027, 10:00:00 IST)
+     * =========================================================================
+     */
+    function initCountdown() {
+      const targetTime = new Date("2027-01-09T10:00:00+05:30").getTime();
+      const els = {
+        days: document.getElementById("cdDays"),
+        hours: document.getElementById("cdHours"),
+        minutes: document.getElementById("cdMinutes"),
+        seconds: document.getElementById("cdSeconds")
+      };
+      const gridEl = document.getElementById("countdownGrid");
+      const passedEl = document.getElementById("countdownPassed");
+
+      function setDigit(el, val) {
+        const str = String(val).padStart(2, "0");
+        if (el.textContent !== str) {
+          el.classList.add("tick");
+          setTimeout(() => {
+            el.textContent = str;
+            el.classList.remove("tick");
+          }, 120);
+        }
+      }
+
+      function update() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          gridEl.classList.add("hidden");
+          passedEl.classList.remove("hidden");
+          return false;
+        }
+        setDigit(els.days, Math.floor(diff / 86400000));
+        setDigit(els.hours, Math.floor((diff / 3600000) % 24));
+        setDigit(els.minutes, Math.floor((diff / 60000) % 60));
+        setDigit(els.seconds, Math.floor((diff / 1000) % 60));
+        return true;
+      }
+
+      if (update()) {
+        const id = setInterval(() => { if (!update()) clearInterval(id); }, 1000);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. CALENDAR (.ICS) GENERATOR (09 JAN 2027, 10:00 AM TO 03:00 PM IST)
+     * =========================================================================
+     */
+    function downloadCalendarFile() {
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//WMO Arabic Alumni//Qifa Nabki 2//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        "UID:wmo-arabic-alumni-20270109@wmoalumni.org",
+        `DTSTAMP:${nowStamp}`,
+        "DTSTART:20270109T043000Z",
+        "DTEND:20270109T093000Z",
+        "SUMMARY:Department of Arabic Alumni Association - قفا نبك - ٢",
+        "DESCRIPTION:Alumni Gathering — WMO Arts and Science College Muttil (لقاء الخريجين — قفا نبك - ٢).",
+        "STATUS:CONFIRMED",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "WMO-Arabic-Alumni-2027.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /**
+     * =========================================================================
+     * 6. RSVP FORM, STEPPER & CONFIRMATION VIEW
+     * =========================================================================
+     */
+    function initRsvpForm() {
+      const formView = document.getElementById("rsvpFormView");
+      const confirmView = document.getElementById("rsvpConfirmationView");
+      const form = document.getElementById("rsvpForm");
+      const nameInput = document.getElementById("guestName");
+      const nameError = document.getElementById("nameError");
+      const phoneInput = document.getElementById("guestPhone");
+      const phoneError = document.getElementById("phoneError");
+
+      const decBtn = document.getElementById("decreaseCountBtn");
+      const incBtn = document.getElementById("increaseCountBtn");
+      const countDisplay = document.getElementById("guestCountDisplay");
+
+      const submitBtn = document.getElementById("submitRsvpBtn");
+      const submitBtnEn = document.getElementById("submitBtnEn");
+      const submitBtnAr = document.getElementById("submitBtnAr");
+
+      const confirmedNameText = document.getElementById("confirmedNameText");
+      const confirmedPhoneText = document.getElementById("confirmedPhoneText");
+      const confirmedCountText = document.getElementById("confirmedCountText");
+      const registerAnotherBtn = document.getElementById("registerAnotherBtn");
+
+      let guestCount = 1;
+
+      function isValidPhone(value) {
+        const digitsOnly = value.replace(/\D/g, "");
+        return digitsOnly.length >= 7 && digitsOnly.length <= 15;
+      }
+
+      decBtn.addEventListener("click", () => {
+        if (guestCount > 1) {
+          guestCount -= 1;
+          countDisplay.textContent = String(guestCount);
+        }
+      });
+
+      incBtn.addEventListener("click", () => {
+        if (guestCount < 25) {
+          guestCount += 1;
+          countDisplay.textContent = String(guestCount);
+        }
+      });
+
+      nameInput.addEventListener("input", () => {
+        if (nameInput.value.trim()) nameError.classList.add("hidden");
+      });
+
+      phoneInput.addEventListener("input", () => {
+        if (isValidPhone(phoneInput.value.trim())) phoneError.classList.add("hidden");
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const trimmedName = nameInput.value.trim();
+        const trimmedPhone = phoneInput.value.trim();
+
+        let hasError = false;
+
+        if (!trimmedName) {
+          nameError.classList.remove("hidden");
+          hasError = true;
+        } else {
+          nameError.classList.add("hidden");
+        }
+
+        if (!isValidPhone(trimmedPhone)) {
+          phoneError.classList.remove("hidden");
+          hasError = true;
+        } else {
+          phoneError.classList.add("hidden");
+        }
+
+        if (hasError) {
+          if (!trimmedName) {
+            nameInput.focus();
+          } else {
+            phoneInput.focus();
+          }
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtnEn.textContent = "Submitting...";
+        submitBtnAr.textContent = "جارٍ الإرسال...";
+
+        await postToGoogleSheet({
+          action: "rsvp",
+          username: trimmedName,
+          phoneNumber: trimmedPhone,
+          peopleFromTheirSide: Number(guestCount),
+          timestamp: new Date().toISOString()
+        });
+
+        submitBtn.disabled = false;
+        submitBtnEn.textContent = "Submit";
+        submitBtnAr.textContent = "إرسال";
+
+        confirmedNameText.textContent = trimmedName;
+        confirmedPhoneText.textContent = trimmedPhone;
+        confirmedCountText.textContent = String(guestCount);
+
+        formView.classList.add("hidden");
+        confirmView.classList.remove("hidden");
+        confirmView.classList.remove("view-swap");
+        void confirmView.offsetWidth;
+        confirmView.classList.add("view-swap");
+      });
+
+      registerAnotherBtn.addEventListener("click", () => {
+        nameInput.value = "";
+        phoneInput.value = "";
+        guestCount = 1;
+        countDisplay.textContent = "1";
+        nameError.classList.add("hidden");
+        phoneError.classList.add("hidden");
+
+        confirmView.classList.add("hidden");
+        formView.classList.remove("hidden");
+        formView.classList.remove("view-swap");
+        void formView.offsetWidth;
+        formView.classList.add("view-swap");
+        nameInput.focus();
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. SCROLL REVEALS, PARALLAX, MAGNETIC BUTTONS & SOUND CONTROLS
+     * =========================================================================
+     */
+    function syncSoundToggleUI(active) {
+      const soundBtn = document.getElementById("soundToggleBtn");
+      const soundLabelEn = document.getElementById("soundLabelEn");
+      if (!soundBtn) return;
+      soundBtn.setAttribute("aria-pressed", String(active));
+      soundBtn.classList.toggle("sound-active", active);
+      if (soundLabelEn) soundLabelEn.textContent = active ? "Sound On" : "Sound Off";
+    }
+
+    let revealsInitialized = false;
+    function initScrollReveals() {
+      if (revealsInitialized) return;
+      revealsInitialized = true;
+
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const delay = Number(entry.target.getAttribute("data-delay") || 0);
+                setTimeout(() => {
+                  entry.target.classList.add("is-revealed");
+                }, delay);
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-revealed"));
+      }
+    }
+
+    function initSplashScreen() {
+      const curtain = document.getElementById("openingCurtain");
+      const welcomeBtn = document.getElementById("splashWelcomeBtn");
+
+      if (!curtain || !welcomeBtn) {
+        document.body.classList.remove("splash-open");
+        initScrollReveals();
+        return;
+      }
+
+      welcomeBtn.focus({ preventScroll: true });
+
+      const enterMainPage = () => {
+        // Synchronously unlock and start theme music inside user click gesture
+        const active = ThemeMusicEngine.enableAndPlay(0.9);
+        syncSoundToggleUI(active);
+
+        curtain.classList.add("curtain-hidden");
+        curtain.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("splash-open");
+        window.scrollTo({ top: 0, behavior: "auto" });
+
+        // Trigger main page editorial reveals as splash fades out
+        setTimeout(() => {
+          initScrollReveals();
+        }, 160);
+      };
+
+      welcomeBtn.addEventListener("click", enterMainPage, { once: true });
+    }
+
+    function initInteractions() {
+      // Sound Toggle (Starts ON by default, 0.8s smooth fade on click)
+      const soundBtn = document.getElementById("soundToggleBtn");
+
+      soundBtn.addEventListener("click", () => {
+        const active = ThemeMusicEngine.toggle();
+        syncSoundToggleUI(active);
+      });
+
+      // Calendar Buttons
+      document.getElementById("heroCalendarBtn").addEventListener("click", downloadCalendarFile);
+      document.getElementById("confirmCalendarBtn").addEventListener("click", downloadCalendarFile);
+
+      // Magnetic Button Physics (Desktop Pointer Only)
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+          btn.addEventListener("mousemove", (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+            btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          });
+          btn.addEventListener("mouseleave", () => {
+            btn.style.transform = "translate3d(0, 0, 0)";
+          });
+        });
+      }
+
+      // Mouse Tracking for 3D Parallax
+      window.addEventListener("mousemove", (e) => {
+        scrollState.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        scrollState.mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+      });
+    }
+
+    // Initialize splash screen and attempt default autoplay as soon as DOM is ready
+    initSplashScreen();
+    ThemeMusicEngine.initAutoPlay();
+
+    /**
+     * =========================================================================
+     * 8. MASTER ANIMATION LOOP & WINDOW ONLOAD BOOTSTRAP
+     * =========================================================================
+     */
+    window.onload = function () {
+      initCountdown();
+      initRsvpForm();
+      initInteractions();
+      trackSilentPageView();
+
+      const webglScenes = init3DScenes() || [];
+      const progressBar = document.getElementById("readingProgressBar");
+      const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+      const clockStart = performance.now();
+
+      function animateLoop(now) {
+        const t = Math.max(0, (now - clockStart) * 0.001);
+        const currentY = window.scrollY || window.pageYOffset || 0;
+        scrollState.velocity = currentY - scrollState.lastY;
+        scrollState.lastY = currentY;
+        scrollState.y = currentY;
+
+        // Update 2px Reading Progress Bar
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressBar) {
+          progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, currentY / maxScroll))})`;
+        }
+
+        // Update Watermark Parallax Layers
+        for (let i = 0; i < parallaxEls.length; i++) {
+          const el = parallaxEls[i];
+          const factor = parseFloat(el.getAttribute("data-parallax")) || 0.1;
+          el.style.transform = `translate3d(0, ${currentY * factor}px, 0)`;
+        }
+
+        // Render Three.js Sculptures
+        for (let i = 0; i < webglScenes.length; i++) {
+          webglScenes[i].update(t);
+        }
+
+        requestAnimationFrame(animateLoop);
+      }
+
+      requestAnimationFrame(animateLoop);
+    };
+  </script>
+</body>
+</html>
